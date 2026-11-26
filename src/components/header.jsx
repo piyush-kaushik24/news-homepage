@@ -5,13 +5,13 @@ import { navLinks } from "../data/data";
 export default function Header() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    document.body.classList.toggle("overflow-hidden",open)
-  
+    document.body.classList.toggle("overflow-hidden", open);
+
     return () => {
-      document.body.classList.remove("overflow-hidden")
-    }
-  }, [open])
-  
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [open]);
+
   return (
     <header className=" flex justify-between items-center  py-10 relative ">
       <a href="#">
@@ -21,6 +21,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setOpen(!open)}
+          aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           className="md:hidden"
         >
@@ -39,7 +40,9 @@ export default function Header() {
         >
           {navLinks.map((link) => (
             <li className="p-6  text-2xl md:text-lg " key={link.label}>
-              <a className="hover:text-soft-red" href={link.href}>{link.label}</a>
+              <a className="hover:text-soft-red" href={link.href}>
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>

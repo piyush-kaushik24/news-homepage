@@ -6,15 +6,17 @@ export default function BelowArticle() {
         {belowArticles.map((article) => (
           <li key={article.rank} className="flex items-center gap-6">
             <div>
-              <img src={article.image} alt={article.title} className="w-50  object-cover " />
+              <img
+                src={article.image}
+                alt={article.title}
+                className="w-50  object-cover "
+              />
             </div>
             <div className="space-y-2">
-              <h2 className="text-soft-red text-3xl font-bold">
-                {article.rank}
-              </h2>
-              <h3 className="text-very-dark-blue font-extrabold hover:text-soft-red">
+              <p className="text-soft-red text-3xl font-bold">{article.rank}</p>
+              <h2 className="text-very-dark-blue font-extrabold hover:text-soft-red">
                 {article.title}
-              </h3>
+              </h2>
               <p className="text-dark-grayish-blue">{article.extract}</p>
             </div>
           </li>
